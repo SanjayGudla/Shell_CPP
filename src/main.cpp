@@ -1,6 +1,10 @@
 #include <iostream>
 #include <string>
 
+bool starts_with_string(const std::string& s,std::string key) {
+    return s.size() >= 5 && s.compare(0, 5, key) == 0;
+}
+
 int main() {
   // Flush after every std::cout / std:cerr
   std::cout << std::unitbuf;
@@ -15,8 +19,13 @@ int main() {
       if(command == "exit"){
         break;
       }
-
-      std::cout<<command<<": command not found"<<std::endl;
+      else if(starts_with_string(command,"echo ")){
+        std::string argument = command.substr(5);
+        std::cout<<argument<<std::endl;
+      }
+      else{
+        std::cout<<command<<": command not found"<<std::endl;
+      }
   }
   
 }
