@@ -84,6 +84,9 @@ int main() {
           
         }
       }
+      else if(main_command=="pwd"){
+        std::cout << std::filesystem::current_path() << std::endl;
+      }
       else{
         std::vector<std::string> path_directories = split_path();
         bool exists = false;
