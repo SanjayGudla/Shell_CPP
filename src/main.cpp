@@ -95,8 +95,9 @@ int main() {
               break;
             }
           }
-
-        std::cout<<command<<": command not found"<<std::endl;
+        if(!exists){
+            std::cout<<command<<": command not found"<<std::endl;
+        }
       }
   }
   
