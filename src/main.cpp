@@ -64,7 +64,7 @@ int main() {
         std::cout << arguments << std::endl;
       }
       else if (main_command == "type" ) {
-        if((arguments == "exit") or (arguments == "echo") or (arguments == "type")){
+        if((arguments == "exit") or (arguments == "echo") or (arguments == "type") or (arguments == "pwd")){
           std::cout << arguments <<" is a shell builtin"<<std::endl;
         }
         else{
