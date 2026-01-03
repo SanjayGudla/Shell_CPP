@@ -1,8 +1,45 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <sstream>
+#include <cstdlib>
+#include <filesystem>
 
-bool starts_with_string(const std::string& s,std::string key) {
-    return s.size() >= 5 && s.compare(0, 5, key) == 0;
+namespace fs = std::filesystem;
+
+std::vector<std::string> splitString(const std::string& str, char delimiter){
+    std::vector<std::string> tokens;
+    std::stringstream ss(str);
+    std::string token;
+
+    while (std::getline(ss, token, delimiter)) {
+        tokens.push_back(token);
+    }
+    return tokens;
+}
+
+std::vector<std::string> split_path() { 
+  const char* path_env = std::getenv("PATH"); 
+  if (!path_env) return {};
+#ifdef _WIN32 
+  constexpr char sep = ';';
+#else 
+  constexpr char sep = ':'; 
+#endif
+std::vector<std::string> paths =splitString(path_env, sep);
+return paths;
+}
+
+bool exists_and_executable(const fs::path& p) {
+    if (!fs::exists(p) || !fs::is_regular_file(p)) {
+        return false;
+    }
+
+    auto perms = fs::status(p).permissions();
+
+    return (perms & fs::perms::owner_exec) != fs::perms::none ||
+           (perms & fs::perms::group_exec) != fs::perms::none ||
+           (perms & fs::perms::others_exec) != fs::perms::none;
 }
 
 int main() {
@@ -31,7 +68,20 @@ int main() {
           std::cout << arguments <<" is a shell builtin"<<std::endl;
         }
         else{
-          std::cout << arguments <<": not found"<<std::endl;
+          std::vector<std::string> path_directories = split_path();
+          bool exists = false;
+          for(auto directory:path_directories){
+            fs::path f = directory+"/"+arguments;
+            if(exists_and_executable(f)){
+              std::cout<<arguments<<" is "<<  directory+"/"+arguments<<std::endl;
+              exists=true;
+              break;
+            }
+          }
+          if(!exists){
+             std::cout << arguments <<": not found"<<std::endl;
+          }
+          
         }
       }
       else{
