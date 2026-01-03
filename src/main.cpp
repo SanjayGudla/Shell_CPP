@@ -85,6 +85,17 @@ int main() {
         }
       }
       else{
+        std::vector<std::string> path_directories = split_path();
+        bool exists = false;
+        for(auto directory:path_directories){
+            fs::path f = directory+"/"+main_command;
+            if(exists_and_executable(f)){
+              system(command.c_str());
+              exists=true;
+              break;
+            }
+          }
+
         std::cout<<command<<": command not found"<<std::endl;
       }
   }
