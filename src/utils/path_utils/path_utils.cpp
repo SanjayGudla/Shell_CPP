@@ -1,4 +1,5 @@
 #include <sstream>
+#include <unistd.h>
 #include "path_utils.hpp"
 
 std::vector<std::string> splitString(const std::string& str, char delimiter){
@@ -24,6 +25,16 @@ std::vector<std::string> split_path() {
     return paths;
 }
 
+bool directory_exists(const std::filesystem::path& p) {
+    return std::filesystem::exists(p) && std::filesystem::is_directory(p);
+}
+
+bool change_directory(const std::string& path) {
+    if (chdir(path.c_str()) == 0) {
+        return true;
+    }
+    return false;
+}
 
 bool exists_and_executable(const std::filesystem::path& p) {
     if (!std::filesystem::exists(p) || !std::filesystem::is_regular_file(p)) {
